@@ -18,16 +18,15 @@ def get_top_tracks(sp, time_range="long_term", limit=10):
     return pd.DataFrame(rows)
 
 
-load_dotenv()
+if __name__ == "__main__":
+    load_dotenv()
 
-sp = spotipy.Spotify(auth_manager=SpotifyOAuth(
-    scope="user-top-read user-read-recently-played"
-))
+    sp = spotipy.Spotify(auth_manager=SpotifyOAuth(
+        scope="user-top-read user-read-recently-played"
+    ))
 
-df = get_top_tracks(sp)
-print(df)
-
-
+    df = get_top_tracks(sp)
+    print(df)
 
 
 

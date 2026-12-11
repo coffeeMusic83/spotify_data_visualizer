@@ -1,0 +1,83 @@
+/* Yötaivas: tummansininen liukuväri + kiinteät tähdet */
+[data-testid="stAppViewContainer"] {
+    background:
+        radial-gradient(1px 1px at 20px 30px, #ffffff, transparent),
+        radial-gradient(1px 1px at 80px 120px, #ffffff, transparent),
+        radial-gradient(1.5px 1.5px at 150px 60px, #cfd8ff, transparent),
+        radial-gradient(1px 1px at 200px 180px, #ffffff, transparent),
+        radial-gradient(2px 2px at 260px 90px, #ffffff, transparent),
+        radial-gradient(1px 1px at 320px 220px, #e0d4ff, transparent),
+        radial-gradient(ellipse at top, #1b2350 0%, #0b1026 60%, #05070f 100%);
+    background-size: 350px 250px, 350px 250px, 350px 250px,
+                     350px 250px, 350px 250px, 350px 250px, cover;
+    background-attachment: fixed;
+}
+
+/* Toinen tähtikerros, joka tuikkii */
+[data-testid="stAppViewContainer"]::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    background-image:
+        radial-gradient(1.5px 1.5px at 50px 160px, #ffffff, transparent),
+        radial-gradient(1px 1px at 230px 40px, #ffffff, transparent),
+        radial-gradient(2px 2px at 400px 300px, #c4b5fd, transparent),
+        radial-gradient(1px 1px at 120px 380px, #ffffff, transparent);
+    background-size: 500px 450px;
+    animation: twinkle 3s ease-in-out infinite alternate;
+    pointer-events: none;
+}
+
+@keyframes twinkle {
+    from { opacity: 0.2; }
+    to   { opacity: 1; }
+}
+
+/* Tähdenlento */
+[data-testid="stAppViewContainer"]::after {
+    content: "";
+    position: fixed;
+    top: 10%;
+    left: -150px;
+    width: 120px;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, #ffffff);
+    transform: rotate(20deg);
+    animation: shooting 9s linear infinite;
+    pointer-events: none;
+}
+
+@keyframes shooting {
+    0%   { left: -150px; top: 5%;  opacity: 0; }
+    3%   { opacity: 1; }
+    12%  { left: 110%;  top: 45%; opacity: 0; }
+    100% { left: 110%;  top: 45%; opacity: 0; }
+}
+
+/* Sisältö tähtien päälle, yläpalkki läpinäkyväksi */
+.block-container,
+[data-testid="stMainBlockContainer"] {
+    position: relative;
+    z-index: 1;
+}
+[data-testid="stHeader"] {
+    background: transparent;
+}
+
+/* Hohtava liukuväriotsikko */
+h1, h1 span {
+    background: linear-gradient(90deg, #c4b5fd, #7dd3fc);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent !important;
+    text-shadow: 0 0 25px rgba(167, 139, 250, 0.35);
+}
+
+/* Taulukko ja kaavio "lasikorteiksi" */
+[data-testid="stDataFrame"],
+[data-testid="stVegaLiteChart"] {
+    border: 1px solid rgba(167, 139, 250, 0.3);
+    border-radius: 12px;
+    box-shadow: 0 0 20px rgba(125, 211, 252, 0.15);
+    padding: 4px;
+}
