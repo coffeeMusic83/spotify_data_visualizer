@@ -1,14 +1,37 @@
 from dotenv import load_dotenv
 import spotipy
 from spotipy.oauth2 import SpotifyOAuth
+import pandas as pd
 
-load_dotenv()  # lukee .env-tiedoston
+
+def get_top_tracks(sp, time_range="long_term", limit=10):
+    results = sp.current_user_top_tracks(limit=limit, time_range=time_range)
+
+    rows = []
+    for i, item in enumerate(results["items"], start=1):
+        rows.append({
+            "sija": i,
+            "kappale": item["name"],
+            "artisti": item["artists"][0]["name"],
+        })
+
+    return pd.DataFrame(rows)
+
+
+load_dotenv()
 
 sp = spotipy.Spotify(auth_manager=SpotifyOAuth(
     scope="user-top-read user-read-recently-played"
-))  # spotipy lukee tunnisteet automaattisesti ympäristömuuttujista
+))
 
-results = sp.current_user_top_tracks(limit=10, time_range="long_term")
-for item in results["items"]:
-    print(item["name"], "-", item["artists"][0]["name"])
-    
+df = get_top_tracks(sp)
+print(df)
+
+
+
+
+
+
+
+
+
