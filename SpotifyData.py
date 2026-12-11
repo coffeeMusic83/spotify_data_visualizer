@@ -18,6 +18,21 @@ def get_top_tracks(sp, time_range="long_term", limit=10):
     return pd.DataFrame(rows)
 
 
+def get_top_artists(sp, time_range="long_term", limit=10):
+    results = sp.current_user_top_artists(limit=limit, time_range=time_range)
+
+    rows = []
+    for i, item in enumerate(results["items"], start=1):
+        images = item["images"]
+        rows.append({
+            "sija": i,
+            "artisti": item["name"],
+            "kuva": images[0]["url"] if images else None,
+        })
+
+    return pd.DataFrame(rows)
+
+
 if __name__ == "__main__":
     load_dotenv()
 
